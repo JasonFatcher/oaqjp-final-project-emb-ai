@@ -15,6 +15,18 @@ def emotion_detector(text_to_analyze):  # Define a function named emotion_detect
     # Send a POST request to the API with the text and headers
     response = requests.post(url, json = myobj, headers=header)
 
+    # A blank entry makes the service respond with status code 400:
+    # return the same dictionary with None for every key
+    if response.status_code == 400:
+        return {
+            'anger': None,
+            'disgust': None,
+            'fear': None,
+            'joy': None,
+            'sadness': None,
+            'dominant_emotion': None
+        }
+
     # Convert the response text into a dictionary
     formatted_response = json.loads(response.text)
 
